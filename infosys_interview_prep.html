@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infosys Interview Prep — Ayan Chattopadhyay</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --card: #1a2235;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --tag-bg: #0f2035;
+    --green: #10b981;
+    --red: #ef4444;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lora', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  header {
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #0d1829 0%, transparent 100%);
+  }
+  .header-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    padding: 0.3rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #e2e8f0 30%, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* CATEGORY FILTERS */
+  .filters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .filter-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 3rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    font-size: 1.2rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    flex: 1;
+  }
+  .section-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    background: var(--tag-bg);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .q-card:hover { border-color: #2a3f60; }
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    min-width: 24px;
+    padding-top: 2px;
+  }
+  .q-text {
+    flex: 1;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .difficulty {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .easy { background: #052e1d; color: var(--green); border: 1px solid #0d4a2e; }
+  .medium { background: #2d1f00; color: var(--accent3); border: 1px solid #4a3300; }
+  .hard { background: #2d0a0a; color: var(--red); border: 1px solid #4a1111; }
+  .toggle-icon {
+    color: var(--muted);
+    font-size: 0.8rem;
+    transition: transform 0.3s;
+    padding-top: 3px;
+  }
+  .q-card.open .toggle-icon { transform: rotate(180deg); }
+
+  .q-answer {
+    display: none;
+    padding: 0 1.25rem 1.25rem 3.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    animation: slideDown 0.2s ease;
+  }
+  .q-card.open .q-answer { display: block; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .answer-text {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: #b0bec5;
+  }
+  .answer-text strong {
+    color: var(--accent);
+    font-style: normal;
+    font-weight: 600;
+  }
+  .answer-text em {
+    color: var(--accent3);
+    font-style: italic;
+  }
+  .code-block {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    background: #0d1525;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin: 0.75rem 0;
+    color: #a8d8ea;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+  .tip-box {
+    background: #0d1f12;
+    border: 1px solid #1a3d24;
+    border-left: 3px solid var(--green);
+    padding: 0.6rem 0.9rem;
+    border-radius: 6px;
+    margin-top: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: #6ee7b7;
+  }
+  .tip-box::before { content: "💡 TIP: "; font-weight: 600; }
+
+  /* HIDDEN */
+  .hidden { display: none !important; }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .progress-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .bar-outer {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+  .progress-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">Infosys Interview Prep 2025</div>
+  <h1>Complete Interview Question Bank</h1>
+  <p class="subtitle">Ayan Chattopadhyay · B.Tech CSE · IEM Kolkata · 2027 Batch</p>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num" id="total-count">80+</div><div class="stat-label">Questions</div></div>
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">Categories</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Difficulty Levels</div></div>
+    <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Confidence</div></div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="progress-bar-wrap">
+    <span class="progress-label">QUESTIONS REVIEWED</span>
+    <div class="bar-outer"><div class="bar-inner" id="progress-bar"></div></div>
+    <span class="progress-count" id="progress-text">0 / 0</span>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterCat('all')">All</button>
+    <button class="filter-btn" onclick="filterCat('hr')">HR & Intro</button>
+    <button class="filter-btn" onclick="filterCat('java')">Java & OOP</button>
+    <button class="filter-btn" onclick="filterCat('dsa')">DSA</button>
+    <button class="filter-btn" onclick="filterCat('python')">Python & ML</button>
+    <button class="filter-btn" onclick="filterCat('web')">Web & Backend</button>
+    <button class="filter-btn" onclick="filterCat('db')">Databases</button>
+    <button class="filter-btn" onclick="filterCat('cs')">CS Fundamentals</button>
+    <button class="filter-btn" onclick="filterCat('project')">Projects</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ HR ═══════════ -->
+  <div class="section" data-cat="hr">
+    <div class="section-header">
+      <span class="section-icon">🎯</span>
+      <span class="section-title">HR & Behavioural / Introduction</span>
+      <span class="section-count">12 questions</span>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">01</span>
+        <span class="q-text">Tell me about yourself.</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>Structure: Present → Past → Future</strong><br><br>
+          "I'm Ayan Chattopadhyay, a pre-final year B.Tech CSE student at IEM Kolkata, graduating in 2027. I specialize in full-stack development and AI/ML. Recently, I completed a Government of India internship at Eastern Railways where I built a production-ready AI Helpdesk System with ML-based complaint classification. I've also published research at an IEEE-affiliated conference on Generative AI in medical imaging. My primary tech stack includes Java, Python, React, Flask, and AWS. I'm passionate about building systems that solve real problems — whether that's automating triage at a railway division or doing multi-agent AI document risk analysis. I'm excited about the opportunity at Infosys because of the scale of real-world impact your engineering teams have."
+          <div class="tip-box">Keep it under 90 seconds. End by linking your experience to the role at Infosys.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">02</span>
+        <span class="q-text">Why do you want to join Infosys?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          "Infosys operates at a scale very few organizations in India can match — 300,000+ engineers, clients across 50+ countries, and deep investment in emerging technologies through Infosys Springboard and Lex. What specifically draws me is the opportunity to work on enterprise-grade systems where correctness and scalability really matter. My internship at Eastern Railways gave me a taste of that — building software that actual divisions relied on daily. Infosys would let me do that across multiple domains. Also, Infosys's commitment to continuous learning through platforms like Lex aligns with how I approach my own growth."
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">03</span>
+        <span class="q-text">What are your strengths and weaknesses?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>Strengths:</strong> "I have strong problem decomposition skills — whether it's designing a 6-agent AI pipeline or structuring a REST API, I think in systems. I'm also good at picking up new technologies quickly — in my internship I had to integrate HuggingFace Transformers and build chart dashboards within a few weeks."<br><br>
+          <strong>Weakness (honest + growth-oriented):</strong> "I sometimes spend too long perfecting something before shipping. I've been working on this by setting explicit time-boxes per feature during sprint planning — a habit I picked up during my Agile internship at Eastern Railways."
+          <div class="tip-box">Never say "I work too hard" — that's a red flag. Be real but show self-awareness.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">04</span>
+        <span class="q-text">Where do you see yourself in 5 years?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          "In 5 years I see myself as a senior software engineer with deep expertise in either distributed systems or AI/ML infrastructure. I want to be someone who can architect solutions, mentor junior engineers, and bridge the gap between research and production. Within Infosys, I'd love to move toward technical lead responsibilities on complex enterprise projects — ideally in the AI/data engineering space given my background in LLM agents and cloud architecture."
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">05</span>
+        <span class="q-text">Tell me about a challenge you faced and how you overcame it.</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>Use the STAR method: Situation, Task, Action, Result</strong><br><br>
+          "During my Eastern Railways internship, the ML complaint classifier I built had a high misclassification rate initially — around 35% — because the training data was imbalanced across the four categories. The task was to make it reliable enough for production. I researched techniques and implemented class-weight balancing in scikit-learn, added a BERT embedding layer for semantic context, and re-evaluated with stratified cross-validation. The final model achieved over 85% accuracy, and the railway division adopted it for auto-routing complaints, significantly reducing manual triage time."
+          <div class="tip-box">Always quantify outcomes when possible — percentages, time saved, scale achieved.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">06</span>
+        <span class="q-text">Describe a time you worked in a team. How did you handle conflicts?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          "During my Eastern Railways internship I worked with a 4-member cross-discipline team. At one point there was disagreement on the database schema — a teammate preferred MongoDB for all data while I argued that complaint status tracking needed relational structure (MySQL) for ACID compliance. Instead of debating further, I put together a quick comparison — performance metrics, query complexity, and maintenance overhead. The team reviewed it and we agreed on a hybrid: MySQL for transactional complaint data, MongoDB for logs. That experience reinforced that data > opinions in technical decisions."
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">07</span>
+        <span class="q-text">Are you willing to relocate or work in shifts?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          "Yes, absolutely. I understand that working at an organization like Infosys may involve different delivery centres and project timelines. I'm flexible with relocation and comfortable with shift-based work if the project demands it."
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">08</span>
+        <span class="q-text">What is your greatest achievement?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          "I'd say my IEEE publication at IEMENtech 2025 is my greatest academic achievement. Research is hard to compress into a timeline — I had to design experiments, write the paper, and present it at the conference while managing my coursework. Having it indexed in IEEE Xplore (DOI: 10.1109/IEMENtech65115.2025.10959611) was validation that my work met a peer-reviewed standard. On the engineering side, building and deploying RiskShield — a full multi-agent AI system on AWS — end-to-end by myself is something I'm very proud of."
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">09</span>
+        <span class="q-text">Do you have any questions for us?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          Ask at least 2 thoughtful questions. Good examples:<br><br>
+          <em>"What does the onboarding and training process look like for new engineers, especially around Infosys's internal platforms?"</em><br><br>
+          <em>"What technologies does the team I'd be joining primarily work with, and what does a typical sprint cycle look like?"</em><br><br>
+          <em>"How does Infosys support engineers who want to publish or contribute to open-source projects on the side?"</em>
+          <div class="tip-box">Never ask about salary in the first round. Show genuine curiosity about the role.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">10</span>
+        <span class="q-text">How do you keep yourself updated with new technologies?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          "I follow a mix of approaches. I read research papers on arXiv — especially in AI and systems. I take structured courses from IITs on NPTEL and have certifications from IIT Kharagpur (Java), IIT Madras (Python), and IISc Bangalore (AI). I also build small projects to test what I learn — for instance, when I wanted to understand serverless architecture, I built RiskShield on AWS Lambda. And I follow engineering blogs from Anthropic, Google DeepMind, and AWS."
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">11</span>
+        <span class="q-text">What is your expected CTC?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          "I'm aware that Infosys offers competitive packages for campus hires and I'm open to the standard offering for this role. My priority is the opportunity to grow technically and contribute meaningfully — compensation aligns with that over time."
+          <div class="tip-box">For a campus hire at Infosys, standard packages for Systems Engineer (SE) are typically ₹3.6 LPA and for DSE/Specialist Engineer up to ₹9+ LPA. Know your role before the interview.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">12</span>
+        <span class="q-text">How do you handle pressure or tight deadlines?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          "Pressure is when you haven't planned well enough — that's my philosophy. During my internship, we had sprint deadlines every two weeks. I kept a task board, broke features into atomic tasks, and always flagged blockers early in standups. There was one week where a critical API integration broke two days before demo — instead of panicking, I isolated the bug, wrote a minimal failing test case, and fixed the root cause within hours. Transparency and systematic debugging are my tools under pressure."
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ JAVA ═══════════ -->
+  <div class="section" data-cat="java">
+    <div class="section-header">
+      <span class="section-icon">☕</span>
+      <span class="section-title">Java & Object-Oriented Programming</span>
+      <span class="section-count">14 questions</span>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">13</span>
+        <span class="q-text">What are the 4 pillars of OOP? Explain each briefly.</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>1. Encapsulation</strong> — Wrapping data and methods into a single unit (class), exposing only what's needed via access modifiers. e.g., <em>private</em> fields with getters/setters.<br><br>
+          <strong>2. Abstraction</strong> — Hiding implementation complexity and showing only the essential interface. Achieved via abstract classes and interfaces in Java.<br><br>
+          <strong>3. Inheritance</strong> — A child class acquires properties/methods of a parent class. Promotes code reuse. Java uses <em>extends</em> keyword. Java supports single inheritance; multiple inheritance is via interfaces.<br><br>
+          <strong>4. Polymorphism</strong> — "Many forms." Compile-time (method overloading) and runtime (method overriding). The same method name behaves differently based on context.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">14</span>
+        <span class="q-text">What is the difference between an abstract class and an interface in Java?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <div class="code-block">Abstract Class:
+- Can have concrete + abstract methods
+- Can have constructors
+- A class can extend only ONE abstract class
+- Can have state (fields)
+- Use when classes share common behavior
+
+Interface (Java 8+):
+- All methods public abstract by default
+- Can have default & static methods (Java 8+)
+- A class can implement MULTIPLE interfaces
+- No instance state (only static final constants)
+- Use for defining a contract / capability</div>
+          <strong>Key rule of thumb:</strong> Use abstract class for "is-a" with shared code; use interface for "can-do" capabilities.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">15</span>
+        <span class="q-text">What is method overloading vs method overriding?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>Overloading (Compile-time polymorphism):</strong> Same method name, different parameters in the same class. Resolved at compile time.<br><br>
+          <strong>Overriding (Runtime polymorphism):</strong> Subclass provides a specific implementation for a method already in the parent class. Same signature. Resolved at runtime via dynamic dispatch. Must use <em>@Override</em> annotation.
+          <div class="code-block">// Overloading
+int add(int a, int b) { return a+b; }
+double add(double a, double b) { return a+b; }
+
+// Overriding
+class Animal { void sound() { System.out.println("..."); } }
+class Dog extends Animal {
+    @Override
+    void sound() { System.out.println("Bark"); }
+}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">16</span>
+        <span class="q-text">What is the difference between == and .equals() in Java?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>==</strong> compares <em>references</em> (memory addresses) for objects. For primitives, it compares values.<br><br>
+          <strong>.equals()</strong> compares the <em>content/logical equality</em> of objects. String, Integer, etc. override it.<br><br>
+          <div class="code-block">String a = new String("hello");
+String b = new String("hello");
+a == b      // false (different objects)
+a.equals(b) // true (same content)</div>
+          <div class="tip-box">String literals in the String pool may share references, so == can be true — but always use .equals() for safety.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">17</span>
+        <span class="q-text">What is the Java Collections Framework? Name key interfaces and implementations.</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <div class="code-block">List → ordered, allows duplicates
+  - ArrayList (dynamic array, O(1) get)
+  - LinkedList (O(1) insert/delete at ends)
+
+Set → no duplicates
+  - HashSet (O(1) ops, unordered)
+  - TreeSet (sorted, O(log n))
+
+Map → key-value pairs
+  - HashMap (O(1) avg, unordered)
+  - TreeMap (sorted keys, O(log n))
+  - LinkedHashMap (insertion order)
+
+Queue/Deque
+  - PriorityQueue, ArrayDeque</div>
+          <strong>For Infosys:</strong> Know when to pick which — HashMap for fast lookups, TreeMap for sorted data, LinkedHashMap for LRU cache, PriorityQueue for scheduling problems.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">18</span>
+        <span class="q-text">What is Exception Handling in Java? Checked vs Unchecked?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>Checked Exceptions:</strong> Caught at compile-time. Must be declared or caught. e.g., <em>IOException, SQLException</em>.<br><br>
+          <strong>Unchecked Exceptions:</strong> Runtime exceptions, not enforced by compiler. e.g., <em>NullPointerException, ArrayIndexOutOfBoundsException</em>.<br><br>
+          <strong>Error:</strong> Serious system issues like <em>OutOfMemoryError</em> — not catchable in normal flow.<br><br>
+          Hierarchy: <em>Throwable → Exception → RuntimeException</em> (unchecked) | <em>Throwable → Error</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">19</span>
+        <span class="q-text">What is multithreading in Java? How do you create a thread?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          Multithreading allows concurrent execution of multiple threads within a single process. Two ways to create threads:<br><br>
+          <div class="code-block">// 1. Extend Thread
+class MyThread extends Thread {
+    public void run() { System.out.println("Thread running"); }
+}
+
+// 2. Implement Runnable (preferred)
+class MyTask implements Runnable {
+    public void run() { System.out.println("Task running"); }
+}
+new Thread(new MyTask()).start();</div>
+          <strong>Synchronization</strong> prevents race conditions — use <em>synchronized</em> keyword or <em>java.util.concurrent</em> locks. Your DPI Engine project used producer-consumer with thread-safe queues — mention that!
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">20</span>
+        <span class="q-text">What is the difference between final, finally, and finalize?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>final:</strong> Keyword. Variable = constant, method = cannot override, class = cannot extend.<br><br>
+          <strong>finally:</strong> Block in try-catch that always executes (even on exception) — used for cleanup like closing DB connections.<br><br>
+          <strong>finalize():</strong> Method called by garbage collector before destroying an object. Deprecated in Java 9+ — don't rely on it.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">21</span>
+        <span class="q-text">What is Java's garbage collection? How does it work?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          Java automatically manages memory via Garbage Collection. Objects no longer referenced become eligible for GC. The JVM's GC runs in the background, using algorithms like:<br><br>
+          <strong>Generational GC:</strong> Heap divided into Young Gen (Eden + Survivor spaces) and Old Gen. Most short-lived objects die in Young Gen — this is efficient.<br><br>
+          <strong>G1 GC (default in modern Java):</strong> Region-based, designed for large heaps with predictable pause times.<br><br>
+          You cannot force GC, but <em>System.gc()</em> is a suggestion (not guaranteed).
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">22</span>
+        <span class="q-text">What is a constructor? Can a constructor be private?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          A constructor initializes an object when it's created. Same name as class, no return type.<br><br>
+          <strong>Yes, a constructor can be private!</strong> This is used in the <em>Singleton Design Pattern</em> — to ensure only one instance of a class is ever created.<br><br>
+          <div class="code-block">class Singleton {
+    private static Singleton instance;
+    private Singleton() {} // private constructor
+    public static Singleton getInstance() {
+        if (instance == null) instance = new Singleton();
+        return instance;
+    }
+}</div>
+          <div class="tip-box">Infosys loves design pattern questions — know Singleton, Factory, and Observer at minimum.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">23</span>
+        <span class="q-text">What is the difference between String, StringBuilder, and StringBuffer?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>String:</strong> Immutable. Every modification creates a new object. Stored in String Pool.<br><br>
+          <strong>StringBuilder:</strong> Mutable, not thread-safe. Faster for single-threaded string manipulation.<br><br>
+          <strong>StringBuffer:</strong> Mutable, thread-safe (synchronized methods). Slower but safe in multithreaded contexts.<br><br>
+          <em>Rule of thumb:</em> Use StringBuilder in loops, StringBuffer in multithreaded contexts.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">24</span>
+        <span class="q-text">What are Java 8 features you know?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          Key Java 8 features:<br><br>
+          <strong>1. Lambda Expressions</strong> — Concise anonymous functions: <em>(a, b) -> a + b</em><br>
+          <strong>2. Stream API</strong> — Functional-style operations on collections: filter, map, reduce<br>
+          <strong>3. Optional</strong> — Wrapper to avoid NullPointerException<br>
+          <strong>4. Default methods in interfaces</strong> — Interfaces can now have method implementations<br>
+          <strong>5. New Date/Time API</strong> — java.time package (LocalDate, LocalTime, etc.)<br>
+          <strong>6. Functional Interfaces</strong> — Predicate, Function, Consumer, Supplier
+          <div class="code-block">// Stream example
+List&lt;String&gt; names = Arrays.asList("Alice","Bob","Charlie");
+names.stream()
+     .filter(n -> n.startsWith("A"))
+     .map(String::toUpperCase)
+     .forEach(System.out::println);</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">25</span>
+        <span class="q-text">What is static keyword in Java?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>static</strong> means the member belongs to the <em>class</em>, not to any specific instance.<br><br>
+          <strong>Static variable:</strong> Shared across all instances. One copy in memory.<br>
+          <strong>Static method:</strong> Can be called without creating an object. Cannot access instance variables.<br>
+          <strong>Static block:</strong> Executed once when class is loaded — used for initialization.<br>
+          <strong>Static inner class:</strong> Nested class that doesn't need an outer class instance.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">26</span>
+        <span class="q-text">Explain the Singleton and Factory design patterns.</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>Singleton:</strong> Ensures only one instance of a class exists. Used for database connection pools, logging, config managers. (See Q22 for code)<br><br>
+          <strong>Factory Pattern:</strong> Creates objects without specifying the exact class — delegates instantiation to a factory method.
+          <div class="code-block">interface Shape { void draw(); }
+class Circle implements Shape { public void draw() {...} }
+class Square implements Shape { public void draw() {...} }
+
+class ShapeFactory {
+    public Shape getShape(String type) {
+        if (type.equals("CIRCLE")) return new Circle();
+        if (type.equals("SQUARE")) return new Square();
+        return null;
+    }
+}</div>
+          <strong>Real use:</strong> In your RiskShield project, each of 6 agents could be instantiated via a factory based on risk dimension type.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ DSA ═══════════ -->
+  <div class="section" data-cat="dsa">
+    <div class="section-header">
+      <span class="section-icon">🧮</span>
+      <span class="section-title">Data Structures & Algorithms</span>
+      <span class="section-count">12 questions</span>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">27</span>
+        <span class="q-text">What is Big O notation? Give time complexities for common operations.</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          Big O describes the worst-case time/space complexity of an algorithm as input size grows.<br><br>
+          <div class="code-block">O(1)      → Constant  — HashMap get/put
+O(log n)  → Logarithmic — Binary search, BST ops
+O(n)      → Linear    — Linear search, single loop
+O(n log n)→ Linearithmic — Merge sort, Heap sort
+O(n²)     → Quadratic — Bubble sort, nested loops
+O(2ⁿ)     → Exponential — Recursive Fibonacci (naive)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">28</span>
+        <span class="q-text">Explain the difference between Stack and Queue. Where are they used?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>Stack:</strong> LIFO (Last In First Out). Push/pop from top. Used in: function call stack, undo operations, balanced parentheses checking, DFS.<br><br>
+          <strong>Queue:</strong> FIFO (First In First Out). Enqueue at back, dequeue from front. Used in: BFS, task scheduling, print queues, CPU scheduling.<br><br>
+          <strong>Your DPI Engine used a producer-consumer queue</strong> — the network packets were enqueued by the capture thread and dequeued by worker threads. This is a perfect real-world example!
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">29</span>
+        <span class="q-text">What is a linked list? Difference between singly and doubly linked list?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          A linked list is a linear data structure where each node contains data and a pointer to the next node. No contiguous memory needed.<br><br>
+          <strong>Singly:</strong> Each node has <em>data + next pointer</em>. Traversal only forward. O(n) insert/delete at arbitrary position.<br><br>
+          <strong>Doubly:</strong> Each node has <em>data + next + prev pointer</em>. Bidirectional traversal. More memory but O(1) delete given the node reference.<br><br>
+          <strong>Array vs Linked List:</strong> Array = O(1) access, O(n) insert/delete. LL = O(n) access, O(1) insert/delete at known position.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">30</span>
+        <span class="q-text">Explain Binary Search Tree and its operations complexity.</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          BST: Every node's left subtree has smaller values, right subtree has larger values.<br><br>
+          <strong>Operations:</strong> Search, Insert, Delete — all O(h) where h = height.<br>
+          Best case (balanced): O(log n). Worst case (skewed tree): O(n).<br><br>
+          <strong>Balanced BSTs</strong> (AVL, Red-Black Tree) guarantee O(log n) in all cases. Java's TreeMap is backed by a Red-Black Tree.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">31</span>
+        <span class="q-text">What is BFS vs DFS? When to use which?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>BFS (Breadth-First Search):</strong> Explores level by level. Uses a Queue. Good for: shortest path in unweighted graphs, level-order traversal.<br><br>
+          <strong>DFS (Depth-First Search):</strong> Explores as deep as possible. Uses a Stack (or recursion). Good for: cycle detection, topological sort, path finding in mazes, connected components.<br><br>
+          <div class="code-block">BFS: Use when you need SHORTEST PATH or LEVEL info
+DFS: Use when you need to EXPLORE ALL paths or detect cycles</div>
+          Both O(V + E) time, O(V) space.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">32</span>
+        <span class="q-text">What is dynamic programming? Give an example.</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          DP solves complex problems by breaking them into overlapping subproblems, storing results (memoization or tabulation) to avoid recomputation.<br><br>
+          <strong>Two approaches:</strong><br>
+          <em>Top-down (Memoization):</em> Recursive + cache<br>
+          <em>Bottom-up (Tabulation):</em> Iterative, fill table<br><br>
+          <strong>Classic example — Fibonacci:</strong>
+          <div class="code-block">// Naive: O(2^n)
+// DP: O(n) time, O(n) space
+int[] dp = new int[n+1];
+dp[0] = 0; dp[1] = 1;
+for(int i=2; i<=n; i++) dp[i] = dp[i-1] + dp[i-2];</div>
+          Other classics: Longest Common Subsequence, 0/1 Knapsack, Coin Change.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">33</span>
+        <span class="q-text">What are sorting algorithms? Compare Merge Sort vs Quick Sort.</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <div class="code-block">Algorithm    | Best   | Avg    | Worst  | Space | Stable?
+-------------|--------|--------|--------|-------|--------
+Bubble Sort  | O(n)   | O(n²)  | O(n²)  | O(1)  | Yes
+Selection    | O(n²)  | O(n²)  | O(n²)  | O(1)  | No
+Insertion    | O(n)   | O(n²)  | O(n²)  | O(1)  | Yes
+Merge Sort   | O(nlogn)| O(nlogn)| O(nlogn)| O(n) | Yes
+Quick Sort   | O(nlogn)| O(nlogn)| O(n²)  | O(log n)| No
+Heap Sort    | O(nlogn)| O(nlogn)| O(nlogn)| O(1) | No</div>
+          <strong>Merge Sort</strong> is guaranteed O(n log n) and stable — preferred for linked lists and external sorting.<br>
+          <strong>Quick Sort</strong> has better cache performance and smaller constant factor — preferred for arrays in practice. Worst case avoided by random pivot.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">34</span>
+        <span class="q-text">What is a hash table / HashMap? How does it handle collisions?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          A hash table stores key-value pairs. A hash function maps a key to a bucket index. Average O(1) for get/put.<br><br>
+          <strong>Collision handling:</strong><br>
+          <em>1. Chaining:</em> Each bucket holds a linked list of entries with same hash. Java HashMap uses this (Java 8+ converts to balanced tree when bucket size > 8).<br>
+          <em>2. Open Addressing:</em> Probe for the next empty bucket (linear probing, quadratic probing, double hashing).<br><br>
+          <strong>Load Factor:</strong> When (entries/capacity) exceeds 0.75, HashMap resizes (doubles capacity + rehashes).
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">35</span>
+        <span class="q-text">What is recursion? When should you prefer iteration over recursion?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          Recursion is a function calling itself with a smaller sub-problem, until reaching a base case.<br><br>
+          <strong>Prefer iteration when:</strong> Stack depth is large (risk of StackOverflowError), performance is critical (function call overhead), or the problem is naturally iterative (e.g., simple loops).<br><br>
+          <strong>Prefer recursion when:</strong> Problem is naturally recursive (trees, graphs, divide-and-conquer), and clarity matters over raw performance.
+          <div class="tip-box">Tail recursion can be optimized by compilers, but Java doesn't do TCO — be careful with deep recursion.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">36</span>
+        <span class="q-text">Reverse a linked list in-place. (Common coding question)</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <div class="code-block">Node reverse(Node head) {
+    Node prev = null, curr = head, next = null;
+    while (curr != null) {
+        next = curr.next;  // Save next
+        curr.next = prev;  // Reverse pointer
+        prev = curr;       // Advance prev
+        curr = next;       // Advance curr
+    }
+    return prev; // New head
+}
+// Time: O(n), Space: O(1)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">37</span>
+        <span class="q-text">Check if a string has balanced parentheses. (Classic stack problem)</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <div class="code-block">boolean isBalanced(String s) {
+    Stack&lt;Character&gt; stack = new Stack&lt;&gt;();
+    for (char c : s.toCharArray()) {
+        if (c=='(' || c=='{' || c=='[') stack.push(c);
+        else {
+            if (stack.isEmpty()) return false;
+            char top = stack.pop();
+            if (c==')' && top!='(') return false;
+            if (c=='}' && top!='{') return false;
+            if (c==']' && top!='[') return false;
+        }
+    }
+    return stack.isEmpty();
+}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">38</span>
+        <span class="q-text">What is a heap? Explain min-heap and max-heap.</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          A heap is a complete binary tree satisfying the heap property. Implemented as an array.<br><br>
+          <strong>Min-Heap:</strong> Parent ≤ children. Root = minimum element. O(log n) insert, O(1) get-min, O(log n) extract-min.<br><br>
+          <strong>Max-Heap:</strong> Parent ≥ children. Root = maximum element.<br><br>
+          <strong>Java:</strong> PriorityQueue is a min-heap by default. For max-heap: <em>new PriorityQueue&lt;&gt;(Collections.reverseOrder())</em><br><br>
+          <strong>Uses:</strong> Dijkstra's algorithm, top-K problems, heap sort, task scheduling.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ PYTHON/ML ═══ -->
+  <div class="section" data-cat="python">
+    <div class="section-header">
+      <span class="section-icon">🐍</span>
+      <span class="section-title">Python & Machine Learning</span>
+      <span class="section-count">10 questions</span>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">39</span>
+        <span class="q-text">What are Python's key features vs Java?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <div class="code-block">Python:
+- Dynamically typed (no type declarations)
+- Interpreted (slower but faster dev cycle)
+- Concise syntax, great for ML/data science
+- GIL (Global Interpreter Lock) limits true multithreading
+- Duck typing, list comprehensions, generators
+
+Java:
+- Statically typed (compile-time checks)
+- Compiled to JVM bytecode (more performant)
+- Strongly typed, more verbose
+- True multithreading without GIL
+- Better for large enterprise applications</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">40</span>
+        <span class="q-text">What is supervised vs unsupervised learning?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>Supervised Learning:</strong> Training data has labeled outputs. Model learns a mapping from input → output. Examples: Classification (SVM, Random Forest, Logistic Regression), Regression (Linear Regression). <em>Your complaint classifier at Eastern Railways was supervised learning.</em><br><br>
+          <strong>Unsupervised Learning:</strong> No labels. Model finds hidden patterns. Examples: Clustering (K-Means, DBSCAN), Dimensionality Reduction (PCA), Autoencoders.<br><br>
+          <strong>Semi-supervised:</strong> Small labeled + large unlabeled data. <strong>Reinforcement Learning:</strong> Agent learns via rewards/punishments.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">41</span>
+        <span class="q-text">What is TF-IDF? How did you use it in your projects?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>TF-IDF (Term Frequency-Inverse Document Frequency):</strong> A statistical measure of how important a word is to a document in a corpus.<br><br>
+          <em>TF(t, d)</em> = frequency of term t in document d<br>
+          <em>IDF(t)</em> = log(N / df(t)) where N = total docs, df = docs containing t<br>
+          <em>TF-IDF = TF × IDF</em> — words that are frequent in a doc but rare in corpus get high scores (meaningful terms).<br><br>
+          <strong>In your projects:</strong><br>
+          <em>Eastern Railways:</em> Used TF-IDF in the complaint classifier to represent complaint text as feature vectors before passing to scikit-learn classifier.<br>
+          <em>RiskShield:</em> Built a zero-cost RAG engine using TF-IDF to index SRS/BRD documents and retrieve relevant sections per agent — reducing LLM prompt size by 90%.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">42</span>
+        <span class="q-text">What is overfitting and underfitting? How do you prevent overfitting?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>Overfitting:</strong> Model performs very well on training data but poorly on test data. Memorizes noise. High variance.<br>
+          <strong>Underfitting:</strong> Model is too simple to capture underlying patterns. High bias.<br><br>
+          <strong>Preventing overfitting:</strong><br>
+          • Cross-validation (k-fold)<br>
+          • Regularization (L1/Lasso, L2/Ridge)<br>
+          • Dropout (neural networks)<br>
+          • More training data<br>
+          • Feature selection / dimensionality reduction<br>
+          • Early stopping in training<br>
+          • Ensemble methods (Random Forest, Bagging)
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">43</span>
+        <span class="q-text">What is RAG (Retrieval-Augmented Generation)?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          RAG is an AI architecture that enhances LLM responses by first retrieving relevant context from a knowledge base, then passing that context along with the query to the LLM for generation.<br><br>
+          <strong>Flow:</strong> Query → Retriever (vector DB / TF-IDF) → Relevant chunks → LLM prompt + chunks → Generated answer<br><br>
+          <strong>Why it matters:</strong> LLMs have knowledge cutoffs and hallucinate. RAG grounds the model in up-to-date, domain-specific data without expensive fine-tuning.<br><br>
+          <strong>Your use:</strong> In RiskShield, you built a zero-cost RAG using TF-IDF (no vector DB needed), reducing prompt size by 90% — this is a great talking point about resourceful engineering.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">44</span>
+        <span class="q-text">Explain how you used BERT vs TF-IDF in your complaint classifier.</span>
+        <span class="difficulty hard">Hard</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>TF-IDF:</strong> Bag-of-words approach. Converts text to sparse numerical vectors based on term importance. No understanding of context or word order. Fast, interpretable.<br><br>
+          <strong>BERT (Bidirectional Encoder Representations from Transformers):</strong> Deep contextual embeddings. Understands semantics — "I can't login" and "authentication failure" map to similar vectors. Pre-trained on massive corpora.<br><br>
+          <strong>In your system:</strong> You likely used TF-IDF for initial feature extraction and BERT embeddings (via HuggingFace) for semantic similarity — combining them improved classification accuracy, especially for ambiguous complaints that looked like different categories superficially but were semantically similar.
+          <div class="tip-box">Be ready to explain the trade-off: TF-IDF is faster and explainable; BERT is slower but far more accurate for nuanced text.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">45</span>
+        <span class="q-text">What is a Python decorator? Give a real-world use case.</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          A decorator is a function that takes another function and extends its behavior without modifying it — it's the Python implementation of the Decorator design pattern.
+          <div class="code-block">def log_time(func):
+    def wrapper(*args, **kwargs):
+        import time
+        start = time.time()
+        result = func(*args, **kwargs)
+        print(f"{func.__name__} took {time.time()-start:.2f}s")
+        return result
+    return wrapper
+
+@log_time
+def process_complaint(text): ...</div>
+          <strong>Real use in Flask:</strong> <em>@app.route</em>, <em>@login_required</em>, <em>@staticmethod</em> are all decorators. In your Railway project, you would have used <em>@login_required</em> from Flask-Login for RBAC.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">46</span>
+        <span class="q-text">What is the difference between list, tuple, set, and dict in Python?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <div class="code-block">List   [1,2,3]  → Ordered, mutable, allows duplicates
+Tuple  (1,2,3)  → Ordered, immutable, allows duplicates
+Set    {1,2,3}  → Unordered, mutable, NO duplicates, O(1) lookup
+Dict   {k:v}    → Key-value, ordered (Python 3.7+), mutable, unique keys</div>
+          <strong>Use tuple</strong> for fixed data (coordinates, RGB), <strong>set</strong> for membership testing, <strong>dict</strong> for associative mapping.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">47</span>
+        <span class="q-text">What is the difference between Flask and FastAPI?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <div class="code-block">Flask:
+- Synchronous by default (WSGI)
+- Micro-framework, minimal built-ins
+- Mature ecosystem, widely used in production
+- Manual validation, serialization
+- You used it at Eastern Railways
+
+FastAPI:
+- Async-first (ASGI, supports async/await)
+- Auto-generates OpenAPI/Swagger docs
+- Type hints for automatic validation (Pydantic)
+- 2-3x faster than Flask for I/O-bound tasks
+- You used it in Smart Research Assistant</div>
+          <strong>Pick FastAPI</strong> for high-performance APIs, async tasks. <strong>Pick Flask</strong> for simpler apps or when the ecosystem matters more.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">48</span>
+        <span class="q-text">What is the GIL in Python and why does it matter for ML workloads?</span>
+        <span class="difficulty hard">Hard</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          The <strong>GIL (Global Interpreter Lock)</strong> is a mutex in CPython that allows only one thread to execute Python bytecode at a time. This means Python threads can't truly run in parallel on multiple CPU cores for CPU-bound tasks.<br><br>
+          <strong>Why it matters for ML:</strong><br>
+          • scikit-learn and NumPy release the GIL for C-extension operations — so numpy matrix multiplication is truly parallel.<br>
+          • For pure Python CPU-bound code, use <em>multiprocessing</em> (separate processes, no GIL).<br>
+          • I/O-bound tasks (fetching data, API calls) work fine with threads even with the GIL — threads yield during I/O.<br><br>
+          <strong>PyPy</strong> doesn't have a GIL; <strong>Python 3.13+</strong> has experimental no-GIL mode.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ WEB ═══════════ -->
+  <div class="section" data-cat="web">
+    <div class="section-header">
+      <span class="section-icon">🌐</span>
+      <span class="section-title">Web Development & Backend</span>
+      <span class="section-count">10 questions</span>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">49</span>
+        <span class="q-text">What is REST? What are the HTTP methods and when are they used?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>REST (Representational State Transfer):</strong> Architectural style for designing APIs using HTTP. Stateless, uniform interface, resource-based URLs.<br><br>
+          <div class="code-block">GET    → Read/retrieve a resource (idempotent)
+POST   → Create a new resource
+PUT    → Replace/update a resource completely (idempotent)
+PATCH  → Partially update a resource
+DELETE → Remove a resource (idempotent)</div>
+          <strong>HTTP Status codes to know:</strong> 200 OK, 201 Created, 204 No Content, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 500 Internal Server Error.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">50</span>
+        <span class="q-text">What is CORS and how does Flask handle it?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>CORS (Cross-Origin Resource Sharing):</strong> A browser security mechanism that restricts web pages from making requests to a different domain than the one that served the page.<br><br>
+          When your React frontend (localhost:3000) calls your Flask API (localhost:5000), the browser blocks it by default unless the server sends proper CORS headers.<br><br>
+          <div class="code-block">from flask_cors import CORS
+app = Flask(__name__)
+CORS(app)  # Allow all origins
+
+# Or restrict:
+CORS(app, origins=["https://yourdomain.com"])</div>
+          This is directly relevant to your Railway project where a frontend called a Flask backend.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">51</span>
+        <span class="q-text">What is JWT (JSON Web Token) and how is it used for authentication?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          JWT is a compact, self-contained token for securely transmitting claims between parties as a JSON object.<br><br>
+          <strong>Structure:</strong> <em>header.payload.signature</em> (base64 encoded, dot-separated)<br><br>
+          <strong>Flow:</strong> User logs in → Server creates JWT signed with secret → Client stores token → Client sends token in <em>Authorization: Bearer &lt;token&gt;</em> header → Server verifies signature → Grants/denies access.<br><br>
+          <strong>vs Sessions:</strong> JWT is stateless (server doesn't store sessions) — scales better. Sessions require server-side storage.<br><br>
+          Your Railway project used Flask-Login (session-based) — you can mention that and explain why JWT would be preferred in a microservices setup.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">52</span>
+        <span class="q-text">What is the React virtual DOM and why is it efficient?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          The <strong>Virtual DOM</strong> is a lightweight in-memory representation of the actual DOM. When state changes:<br><br>
+          1. React creates a new virtual DOM tree<br>
+          2. Diffs it against the previous virtual DOM (reconciliation)<br>
+          3. Computes the minimal set of changes<br>
+          4. Applies only those changes to the real DOM<br><br>
+          <strong>Why efficient:</strong> Real DOM manipulations are expensive (they trigger layout/repaint). By batching and minimizing DOM updates, React avoids unnecessary re-renders — especially important in your dashboards with Chart.js/Recharts where data updates frequently.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">53</span>
+        <span class="q-text">What are React Hooks? Explain useState and useEffect.</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          Hooks let functional components use state and lifecycle features (previously only in class components).<br><br>
+          <div class="code-block">// useState: manage local state
+const [count, setCount] = useState(0);
+// setCount(count + 1) triggers re-render
+
+// useEffect: side effects (API calls, subscriptions)
+useEffect(() => {
+    fetch('/api/complaints')
+      .then(res => res.json())
+      .then(data => setComplaints(data));
+    return () => {}; // cleanup
+}, [userId]); // dependency array — runs when userId changes</div>
+          Other important hooks: <em>useContext, useRef, useMemo, useCallback, useReducer</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">54</span>
+        <span class="q-text">What is serverless computing? How did you use AWS Lambda?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>Serverless:</strong> You write functions; the cloud provider handles infrastructure provisioning, scaling, and availability. You pay only for execution time.<br><br>
+          <strong>AWS Lambda:</strong> Runs code in response to events (API Gateway trigger, S3 upload, DynamoDB stream). Each invocation is isolated. Scales to zero when idle (zero cost).<br><br>
+          <strong>In RiskShield:</strong> Lambda handled the backend compute — processing document uploads, triggering the 6-agent AI pipeline, and returning analysis results. S3 stored documents, DynamoDB persisted sessions and chat history. The toggle from local to cloud was a single config change — demonstrating clean architectural separation.
+          <div class="tip-box">Mention the cold start problem — Lambda functions may have ~100-500ms startup latency after inactivity. Solutions: provisioned concurrency, keeping functions warm.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">55</span>
+        <span class="q-text">What is the difference between authentication and authorization?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>Authentication (AuthN):</strong> Verifying <em>who you are</em>. "Are you really Ayan?" — answered via username/password, biometrics, OTP.<br><br>
+          <strong>Authorization (AuthZ):</strong> Determining <em>what you can do</em>. "Is Ayan allowed to view admin dashboard?" — answered via roles, permissions, ACLs.<br><br>
+          <strong>In your Railway system:</strong> Authentication = Flask-Login (bcrypt password verification). Authorization = Role-Based Access Control (RBAC) — Employee, Engineer, Admin roles had different endpoints accessible.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">56</span>
+        <span class="q-text">What is CI/CD? How did you implement it?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>CI (Continuous Integration):</strong> Automatically build and test code every time a commit is pushed. Catches bugs early.<br>
+          <strong>CD (Continuous Deployment/Delivery):</strong> Automatically deploy tested code to production (or staging).<br><br>
+          <strong>In RiskShield:</strong> Used AWS Amplify's built-in CI/CD pipeline connected to GitHub. Every push to main triggered: build → test → deploy to Amplify CDN. This is automated GitHub CI/CD as mentioned on your resume.<br><br>
+          <strong>Tools:</strong> GitHub Actions, Jenkins, CircleCI, AWS CodePipeline, Amplify, Vercel.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">57</span>
+        <span class="q-text">What is bcrypt and why use it for password hashing?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>bcrypt</strong> is a password hashing function designed to be computationally expensive — it has a work factor (cost parameter) that can be increased as hardware gets faster.<br><br>
+          <strong>Why not MD5/SHA256?</strong> These are fast hashes — a GPU can crack millions per second. bcrypt is deliberately slow — each hash takes ~100ms. Makes brute-force and rainbow table attacks impractical.<br><br>
+          <strong>Salt:</strong> bcrypt automatically generates a random salt for each password — same password always hashes differently — defeats precomputed rainbow tables.<br><br>
+          You used this in your Railway system for secure password storage — a good example of security best practices.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">58</span>
+        <span class="q-text">Explain your DPI Engine — what is Deep Packet Inspection?</span>
+        <span class="difficulty hard">Hard</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>DPI</strong> is a form of network packet filtering that examines the data and header portions of a packet as it passes an inspection point — going beyond just IP/port metadata.<br><br>
+          <strong>Your implementation:</strong><br>
+          1. Parsed raw PCAP captures with libpcap<br>
+          2. Reconstructed Ethernet → IP → TCP/UDP headers byte-by-byte<br>
+          3. For TLS traffic: parsed the Client Hello handshake at byte level to extract SNI (Server Name Indication) — the domain name is sent in plaintext even in HTTPS<br>
+          4. Classified flows: YouTube, Facebook, DNS, HTTPS<br>
+          5. Multi-threaded with lock-free producer-consumer queues for throughput<br><br>
+          <strong>SNI extraction</strong> is particularly impressive — it means you can identify <em>encrypted</em> traffic without breaking encryption, using only the handshake metadata.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ DB ═══════════ -->
+  <div class="section" data-cat="db">
+    <div class="section-header">
+      <span class="section-icon">🗄️</span>
+      <span class="section-title">Databases</span>
+      <span class="section-count">8 questions</span>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">59</span>
+        <span class="q-text">What are ACID properties in databases?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>A — Atomicity:</strong> All operations in a transaction succeed, or none do. No partial updates.<br>
+          <strong>C — Consistency:</strong> DB moves from one valid state to another. All constraints satisfied.<br>
+          <strong>I — Isolation:</strong> Concurrent transactions don't interfere. Levels: Read Uncommitted, Read Committed, Repeatable Read, Serializable.<br>
+          <strong>D — Durability:</strong> Committed transactions survive system failures (written to disk/WAL).<br><br>
+          <em>Real example:</em> In your Railway complaint system, when a complaint is assigned and its status updated, that must be atomic — you can't have an assigned complaint still showing as "Pending" in another transaction.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">60</span>
+        <span class="q-text">What is normalization? Explain 1NF, 2NF, 3NF.</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          Normalization reduces data redundancy and improves integrity by organizing tables.<br><br>
+          <strong>1NF:</strong> Atomic values in each column, no repeating groups, each row unique.<br>
+          <strong>2NF:</strong> 1NF + no partial dependencies (non-key attributes depend on the whole primary key, not part of it — relevant when PK is composite).<br>
+          <strong>3NF:</strong> 2NF + no transitive dependencies (non-key column A depends on non-key column B which depends on PK).<br><br>
+          <strong>BCNF:</strong> Stricter version of 3NF — every determinant must be a candidate key.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">61</span>
+        <span class="q-text">What is indexing in SQL? When does it help and hurt?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          An index is a data structure (usually B-tree) that allows fast lookup of rows without full table scans.<br><br>
+          <strong>Helps:</strong> SELECT with WHERE on indexed column (O(log n) vs O(n)), ORDER BY, JOIN conditions.<br><br>
+          <strong>Hurts:</strong> INSERT/UPDATE/DELETE become slower (index must be maintained). Extra storage. Too many indexes = overhead.<br><br>
+          <strong>Rule:</strong> Index columns that appear in WHERE, JOIN, and ORDER BY frequently. Don't index columns with low cardinality (e.g., boolean fields).
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">62</span>
+        <span class="q-text">What is the difference between SQL (MySQL) and NoSQL (MongoDB)?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <div class="code-block">SQL (MySQL):
+- Structured, schema-defined tables
+- ACID transactions
+- Complex JOINs and queries
+- Vertical scaling primary
+- Use: financial data, RBAC, complaint tracking
+
+NoSQL (MongoDB):
+- Flexible JSON-like documents, no fixed schema
+- Eventual consistency (by default)
+- No JOINs — embed or reference
+- Horizontal scaling
+- Use: user logs, chat history, session data, unstructured docs</div>
+          <strong>Your choice in Railway project:</strong> MySQL for complaint/user data (ACID needed), MongoDB for logs (flexible, high-volume writes).
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">63</span>
+        <span class="q-text">What are SQL JOINs? Explain INNER, LEFT, RIGHT, FULL.</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <div class="code-block">INNER JOIN → Only rows with matches in BOTH tables
+LEFT JOIN  → All rows from left table + matched from right (NULL if no match)
+RIGHT JOIN → All rows from right table + matched from left
+FULL OUTER JOIN → All rows from both tables (NULLs where no match)
+
+Example:
+SELECT c.complaint_id, u.name
+FROM complaints c
+INNER JOIN users u ON c.user_id = u.id
+WHERE c.status = 'Pending';</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">64</span>
+        <span class="q-text">What is DynamoDB? Why use it over regular databases?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          DynamoDB is AWS's fully managed, serverless NoSQL key-value and document database.<br><br>
+          <strong>Key advantages:</strong><br>
+          • Single-digit millisecond latency at any scale<br>
+          • Automatic scaling (on-demand capacity mode)<br>
+          • Fully managed — no patching, backups handled by AWS<br>
+          • Deep integration with Lambda, API Gateway, S3<br>
+          • Pay-per-request pricing — ideal for serverless apps<br><br>
+          <strong>In RiskShield:</strong> Used for session persistence and chat history — high-frequency read/write, key-value access pattern, scales automatically — perfect fit.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">65</span>
+        <span class="q-text">What is a transaction? Write a SQL transaction example.</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          A transaction is a sequence of database operations that are treated as a single unit — all succeed or all fail (Atomicity).
+          <div class="code-block">BEGIN TRANSACTION;
+
+UPDATE complaints 
+SET status = 'Assigned', engineer_id = 101 
+WHERE complaint_id = 55;
+
+INSERT INTO complaint_log (complaint_id, action, timestamp)
+VALUES (55, 'Assigned to Engineer 101', NOW());
+
+COMMIT;  -- or ROLLBACK if any step fails</div>
+          Without transactions, you could have a complaint marked as "Assigned" but no log entry — data inconsistency.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">66</span>
+        <span class="q-text">What is a stored procedure vs a view in SQL?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>View:</strong> A virtual table — a saved SELECT query. Simplifies complex queries, can restrict column access. Read-only (usually). No stored execution plan.<br><br>
+          <strong>Stored Procedure:</strong> A saved, compiled SQL program that can include logic (loops, conditions), accept parameters, and perform INSERT/UPDATE/DELETE. Executed on the server side — reduces network traffic, can be secured independently.
+          <div class="code-block">-- View
+CREATE VIEW pending_complaints AS
+SELECT * FROM complaints WHERE status = 'Pending';
+
+-- Stored Procedure
+CREATE PROCEDURE GetUserComplaints(IN userId INT)
+BEGIN
+  SELECT * FROM complaints WHERE user_id = userId;
+END;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ CS ═══════════ -->
+  <div class="section" data-cat="cs">
+    <div class="section-header">
+      <span class="section-icon">💻</span>
+      <span class="section-title">CS Fundamentals (OS, Networks, SDLC)</span>
+      <span class="section-count">10 questions</span>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">67</span>
+        <span class="q-text">What is a process vs a thread?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>Process:</strong> An independent program in execution with its own memory space (heap, stack, code, data). Isolated — one process crashing doesn't directly affect another.<br><br>
+          <strong>Thread:</strong> A lightweight unit of execution within a process. Shares the same memory space with other threads in the same process. Faster to create/switch than processes, but prone to race conditions.<br><br>
+          <strong>Context switching:</strong> Saving/restoring CPU state when switching between processes/threads. Process switch is heavier (full memory context) vs thread switch (just registers/stack).
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">68</span>
+        <span class="q-text">What is deadlock? What are the 4 necessary conditions?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          A <strong>deadlock</strong> occurs when two or more threads/processes are permanently blocked, each waiting for a resource held by another.<br><br>
+          <strong>4 Coffman conditions (all must hold):</strong><br>
+          1. <em>Mutual Exclusion</em> — Resource held by only one process at a time<br>
+          2. <em>Hold and Wait</em> — Process holds resources while waiting for more<br>
+          3. <em>No Preemption</em> — Resources can't be forcibly taken away<br>
+          4. <em>Circular Wait</em> — Circular chain of processes waiting for each other<br><br>
+          <strong>Prevention:</strong> Break any one condition. Most common: impose resource ordering (break circular wait), use timeouts, or use lock-free algorithms (relevant to your DPI project's lock-free queues).
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">69</span>
+        <span class="q-text">What is virtual memory and paging?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>Virtual Memory:</strong> An abstraction that gives each process the illusion of having its own large, contiguous address space — even when physical RAM is limited. The OS maps virtual addresses to physical addresses.<br><br>
+          <strong>Paging:</strong> Memory is divided into fixed-size blocks — virtual pages (in virtual memory) mapped to physical frames (in RAM). A Page Table stores the mapping.<br><br>
+          <strong>Page Fault:</strong> When a process accesses a virtual address not currently in RAM — OS loads the page from disk (swap space). High page fault rate = thrashing = severe performance degradation.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">70</span>
+        <span class="q-text">Explain the TCP/IP model and OSI model.</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <div class="code-block">OSI (7 layers):         TCP/IP (4 layers):
+7. Application     ──┐
+6. Presentation    ──┤ Application (HTTP, FTP, DNS, SMTP)
+5. Session         ──┘
+4. Transport        ── Transport (TCP, UDP)
+3. Network          ── Internet (IP, ICMP)
+2. Data Link       ──┐
+1. Physical        ──┘ Network Access (Ethernet, WiFi)</div>
+          <strong>Your DPI Engine directly relates here</strong> — you parsed Ethernet (Layer 2), IP (Layer 3), TCP/UDP (Layer 4), and TLS/application (Layer 5-7) headers. You basically implemented OSI layers in code.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">71</span>
+        <span class="q-text">What is the difference between TCP and UDP?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <div class="code-block">TCP (Transmission Control Protocol):
+- Connection-oriented (3-way handshake: SYN, SYN-ACK, ACK)
+- Reliable delivery, ordered, error-checked
+- Flow control, congestion control
+- Slower due to overhead
+- Use: HTTP/S, SSH, email, file transfers
+
+UDP (User Datagram Protocol):
+- Connectionless
+- Unreliable (no retransmission), no ordering guarantee
+- Faster, lower latency
+- Use: DNS, video streaming, online games, VoIP</div>
+          Your DPI Engine classified flows at the TCP level and reconstructed TCP headers — you can speak to the 3-way handshake and TLS negotiation that happens after it.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">72</span>
+        <span class="q-text">What is Agile/Scrum? How did you use it in your internship?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>Agile</strong> is an iterative software development methodology. <strong>Scrum</strong> is a framework implementing Agile.<br><br>
+          <strong>Key Scrum artifacts:</strong> Product Backlog, Sprint Backlog, Increment<br>
+          <strong>Key Scrum events:</strong> Sprint Planning, Daily Standup, Sprint Review, Sprint Retrospective<br><br>
+          <strong>In your Eastern Railways internship:</strong> "We ran 2-week sprints. Sprint planning each Monday where we broke down requirements into tasks. Daily standups to flag blockers. Sprint review demos to the stakeholders (railway division managers). I personally maintained my task board and flagged when API integration ran into schema mismatches — we course-corrected within the sprint rather than discovering it at the end."
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">73</span>
+        <span class="q-text">What is the SDLC? Name the phases.</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>SDLC (Software Development Life Cycle)</strong> is the process for planning, creating, testing, and deploying software systems.<br><br>
+          <strong>Phases:</strong><br>
+          1. <em>Requirements Analysis</em> — Gather and document requirements<br>
+          2. <em>System Design</em> — Architecture, DB schema, UI wireframes<br>
+          3. <em>Implementation</em> — Actual coding<br>
+          4. <em>Testing</em> — Unit, integration, UAT<br>
+          5. <em>Deployment</em> — Release to production<br>
+          6. <em>Maintenance</em> — Bug fixes, updates<br><br>
+          Your Railway project resume says "full SDLC from requirements to deployment" — be ready to describe each phase with concrete examples from that project.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">74</span>
+        <span class="q-text">What is CPU scheduling? Name scheduling algorithms.</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          CPU scheduling determines which process gets CPU time when multiple processes are ready.<br><br>
+          <strong>Algorithms:</strong><br>
+          <em>FCFS (First Come First Served):</em> Simple, non-preemptive. Convoy effect problem.<br>
+          <em>SJF (Shortest Job First):</em> Minimizes average wait time. Hard to predict burst time.<br>
+          <em>Round Robin:</em> Each process gets a time quantum. Fair, good for interactive systems.<br>
+          <em>Priority Scheduling:</em> Higher priority runs first. Starvation risk.<br>
+          <em>Multilevel Queue:</em> Multiple queues with different priorities (real-time, interactive, batch).<br><br>
+          <strong>Preemptive vs Non-preemptive:</strong> Preemptive can interrupt a running process; non-preemptive lets it finish.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">75</span>
+        <span class="q-text">What is Git? Explain merge vs rebase.</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          Git is a distributed version control system. You used it across all projects with GitHub.<br><br>
+          <strong>Merge:</strong> Combines two branches by creating a new "merge commit." Preserves full history — safe for shared branches.
+          <div class="code-block">git checkout main
+git merge feature/login-fix
+# Creates merge commit, history shows both branches</div>
+          <strong>Rebase:</strong> Moves/replays your commits on top of another branch. Linear history — cleaner, but rewrites commit history.
+          <div class="code-block">git checkout feature/login-fix
+git rebase main
+# Your commits appear as if made after latest main</div>
+          <strong>Golden rule:</strong> Never rebase public/shared branches — it rewrites history and breaks collaborators' branches.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">76</span>
+        <span class="q-text">What is the difference between compiled and interpreted languages?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          <strong>Compiled:</strong> Source code → machine code before execution (e.g., C, C++, Rust). Fast at runtime. Platform-specific binary.<br><br>
+          <strong>Interpreted:</strong> Source code executed line-by-line at runtime by an interpreter (e.g., Python, Ruby). Slower but portable, easier to debug interactively.<br><br>
+          <strong>Java is hybrid:</strong> Compiled to bytecode (.class files) → Interpreted/JIT-compiled by the JVM. "Write once, run anywhere."<br><br>
+          <strong>JIT (Just-In-Time):</strong> The JVM's JIT compiler compiles frequently-run bytecode to native machine code at runtime — gets faster as the program runs longer.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ PROJECTS ═════ -->
+  <div class="section" data-cat="project">
+    <div class="section-header">
+      <span class="section-icon">🚀</span>
+      <span class="section-title">Project Deep-Dives & Achievements</span>
+      <span class="section-count">10 questions</span>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">77</span>
+        <span class="q-text">Walk me through RiskShield end-to-end.</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          "RiskShield is an AI-powered document risk analysis system I built and deployed on AWS. The user uploads an SRS (Software Requirements Specification) or BRD document. The system runs it through a 6-agent GenAI pipeline — each agent specializes in one risk dimension: Security, Compliance, Technical, Operational, Business, and Integration.<br><br>
+          To avoid bloated LLM prompts, I built a RAG engine using TF-IDF that indexes the document corpus and retrieves only the relevant sections per agent — this reduced prompt size by 90% without losing analysis quality. The backend runs on AWS Lambda (serverless), documents are stored in S3, and session/chat data persists in DynamoDB. The frontend is React with 9 interactive visualizations — radar charts, scatter risk matrices, heatmaps. It's live on AWS Amplify with automated CI/CD via GitHub. The whole local-to-cloud switch was a single config toggle."
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">78</span>
+        <span class="q-text">What was the most technically challenging part of your internship?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          "The most challenging part was the ML classifier. The initial data from Eastern Railways had severe class imbalance — 'Network' complaints were twice as frequent as 'General' ones, causing the model to be biased. I had to research and implement multiple techniques: class weighting in scikit-learn to penalize majority classes, stratified k-fold cross-validation to ensure balanced splits during evaluation, and ultimately adding BERT embeddings via HuggingFace to capture semantic meaning that TF-IDF couldn't. Getting from 65% to 85%+ accuracy while keeping inference fast enough for real-time routing was the core technical challenge I'm most proud of."
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">79</span>
+        <span class="q-text">What would you improve about your Railway project if you had more time?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          "A few things. First, I'd add a feedback loop — where engineers validate or correct misclassified complaints, and that data feeds back into the model for continuous improvement (online learning). Second, I'd switch from session-based auth to JWT tokens to make it stateless and easier to scale horizontally. Third, I'd add more granular RBAC — currently there are 3 roles, but a real railway system would need division-level and role-level permissions. Finally, I'd containerize it with Docker for consistent deployment across different railway division servers."
+          <div class="tip-box">Showing you can critically evaluate your own work and know what to improve next is a strong signal of engineering maturity.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">80</span>
+        <span class="q-text">Tell me about your IEEE publication. What was the research about?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          "My research was on Generative AI applied to medical imaging — specifically interactive segmentation. Traditional medical image segmentation (identifying boundaries of organs, tumors) required fully supervised models trained on huge labeled datasets. We explored using GenAI approaches — leveraging the generative capabilities of models to work with fewer labeled examples, and enabling interactive segmentation where a clinician can guide the model with prompts or click-points to refine boundaries. The paper was presented at IEMENtech 2025, an IEEE-affiliated conference, and is officially indexed in IEEE Xplore with DOI 10.1109/IEMENtech65115.2025.10959611."
+          <div class="tip-box">Be ready to discuss basic concepts: segmentation vs classification, U-Net architecture, what 'interactive' means in this context.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">81</span>
+        <span class="q-text">Why did you build a Calorie Tracker with computer vision?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          "I built it to bridge a personal frustration and a technical learning goal. Manually logging food calories is tedious and error-prone. I wanted to explore how computer vision APIs could automate this — you just take a photo and the AI identifies the food and estimates nutrition. It also let me practice building a full web app with persistent user data, Chart.js dashboards, and integrating external AI APIs. It's live at GitHub Pages (ayan03092005.github.io/calorie_tracker/). The project also reinforced that the value of AI features is only as good as the UX around them — a great model buried in a bad interface doesn't get used."
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">82</span>
+        <span class="q-text">How does your Smart Research Assistant work? What problem does it solve?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          "Academic research has a high entry barrier — a new researcher doesn't know what's already been studied, where the gaps are, or how to structure methodology. The Smart Research Assistant automates the most tedious parts: literature survey generation, research gap detection, methodology design, and citation validation via external scholarly APIs.<br><br>
+          It's role-based — students, researchers, reviewers, and faculty each see different workflows. The backend is FastAPI (Python) for async performance, and the output is LaTeX-formatted publication-ready reports — something a professor could directly import into Overleaf. This was the most 'product-thinking' project I built — I had to design for multiple user personas, not just write clever code."
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">83</span>
+        <span class="q-text">What was your Smart India Hackathon project about?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          "Our SIH (Smart India Hackathon) internal round project focused on a tech problem statement — we were evaluated on innovation and technical feasibility and ranked 2nd place in the internal selection. The process involved building a working prototype under intense time pressure with a cross-functional team, pitching it to evaluators, and demonstrating its real-world applicability. It was excellent preparation for Agile delivery and quick decision-making under pressure."
+          <div class="tip-box">If you remember the specific problem statement, mention it — interviewers appreciate specifics over vague answers.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">84</span>
+        <span class="q-text">How do you approach debugging a complex issue in production?</span>
+        <span class="difficulty medium">Medium</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          "My debugging process is systematic: first, <strong>reproduce</strong> the issue reliably — if I can't reproduce it, I can't fix it. Then <strong>isolate</strong> — narrow down to the smallest failing case (minimal reproducible example). Then <strong>read logs</strong> — in my Flask app I had CloudWatch logs on AWS; in the ML system, I logged predictions and confidence scores. Then <strong>form hypotheses</strong> and test them one at a time — don't fix three things simultaneously or you won't know what worked. Finally, write a test for the bug before fixing it — so regressions are caught in the future.<br><br>
+          In my DPI Engine, when packet classification was wrong on certain PCAP files, I added hex dumps of the relevant byte ranges to narrow it to a TLS handshake parsing edge case with fragmented records."
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">85</span>
+        <span class="q-text">What's your experience with cloud — how would you explain AWS to a non-technical person?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          "Imagine you want to open a restaurant. You could buy land, build a kitchen, get all the equipment yourself — that's traditional on-premise servers. AWS is like renting a commercial kitchen by the hour — it's already set up, you bring your recipes (code), and you only pay for when you actually use it. Need more space for a busy Friday night? You scale up instantly. Quiet Monday morning? Scale down, pay less.<br><br>
+          In my technical terms, I used: S3 as a file storage service, Lambda to run code on-demand without managing servers, DynamoDB for a managed NoSQL database, Amplify for automated deployment, and CloudWatch for monitoring and logs."
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">86</span>
+        <span class="q-text">You have certifications from IIT Kharagpur, IIT Madras, IISc — how did they help you?</span>
+        <span class="difficulty easy">Easy</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">
+          "The NPTEL certifications gave me rigorous, structured foundations from India's best institutions — not just practical how-to videos but theory with proofs, complexity analysis, and exam-validated understanding. The Java course from IIT Kharagpur covered JVM internals, generics, and concurrency — things I actually used in my projects. The IISc AI course connected the math behind algorithms to real applications like the ML classifier I built. They complemented my project-based learning by ensuring I understood <em>why</em> things work, not just <em>how</em>."
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggle(card) {
+    card.classList.toggle('open');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.q-card:not(.hidden)');
+    const opened = document.querySelectorAll('.q-card.open:not(.hidden)');
+    const pct = all.length ? (opened.length / all.length * 100) : 0;
+    document.getElementById('progress-bar').style.width = pct + '%';
+    document.getElementById('progress-text').textContent = opened.length + ' / ' + all.length;
+  }
+
+  function filterCat(cat) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(s => {
+      const scat = s.dataset.cat;
+      if (cat === 'all' || scat === cat) {
+        s.style.display = '';
+        s.querySelectorAll('.q-card').forEach(c => c.classList.remove('hidden'));
+      } else {
+        s.style.display = 'none';
+      }
+    });
+    updateProgress();
+  }
+
+  // Init
+  updateProgress();
+</script>
+</body>
+</html>
